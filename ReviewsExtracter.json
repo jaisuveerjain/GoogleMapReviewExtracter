@@ -1,0 +1,380 @@
+{
+    "name": "ReviewsExtracter",
+    "nodes":
+    [
+        {
+            "parameters":
+            {
+                "assignments":
+                {
+                    "assignments":
+                    [
+                        {
+                            "id": "718cd9d7-ebae-44ab-9f61-9c622b9ee5fc",
+                            "name": "apiKey",
+                            "value": "your_api_key",
+                            "type": "string"
+                        },
+                        {
+                            "id": "2eb65772-b9b5-4041-8964-2c826330c523",
+                            "name": "GoogleMapURL",
+                            "value": "Map_URL",
+                            "type": "string"
+                        },
+                        {
+                            "id": "7c158b86-4cd3-4819-9bf1-03fb8925aee6",
+                            "name": "maxReviews",
+                            "value": "1000",
+                            "type": "string"
+                        },
+                        {
+                            "id": "7a92d336-e252-42da-aaa5-7d8fb141576d",
+                            "name": "From Date",
+                            "value": "={{ $json['From Date'] }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options":
+                {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position":
+            [
+                -112,
+                -16
+            ],
+            "id": "15ec4439-889a-4164-8ce7-3a2127bc3319",
+            "name": "Set Custom Fields"
+        },
+        {
+            "parameters":
+            {
+                "method": "POST",
+                "url": "https://api.apify.com/v2/acts/compass~google-maps-reviews-scraper/run-sync-get-dataset-items?",
+                "sendQuery": true,
+                "queryParameters":
+                {
+                    "parameters":
+                    [
+                        {
+                            "name": "token",
+                            "value": "={{ $json.apiKey }}"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n    \"language\": \"en\",\n    \"maxReviews\": 800,\n    \"personalData\": true,\n    \"reviewsOrigin\": \"all\",\n    \"reviewsSort\": \"newest\",\n    \"reviewsStartDate\": \"365 days\",\n    \"startUrls\": [\n        {\n            \"url\": \"{{ $json.GoogleMapURL }}\",\n            \"method\": \"GET\"\n        }\n    ]\n}",
+                "options":
+                {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position":
+            [
+                96,
+                -16
+            ],
+            "id": "4ce200e6-3ab1-467d-b75b-e5735535a4d8",
+            "name": "GetReviewsfromMaps"
+        },
+        {
+            "parameters":
+            {
+                "operation": "appendOrUpdate",
+                "documentId":
+                {
+                    "__rl": true,
+                    "value": "1cyA_XCiUwUmyis7SfySKn4vkNihJ1duF7a9Mqd8miyc",
+                    "mode": "list",
+                    "cachedResultName": "Review_Milano Vice Pizza Eberswalder Berlin",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cyA_XCiUwUmyis7SfySKn4vkNihJ1duF7a9Mqd8miyc/edit?usp=drivesdk"
+                },
+                "sheetName":
+                {
+                    "__rl": true,
+                    "value": "gid=0",
+                    "mode": "list",
+                    "cachedResultName": "Reviews_Sheet",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cyA_XCiUwUmyis7SfySKn4vkNihJ1duF7a9Mqd8miyc/edit#gid=0"
+                },
+                "columns":
+                {
+                    "mappingMode": "defineBelow",
+                    "value":
+                    {
+                        "name": "={{ $json.name }}",
+                        "review": "={{ $json.text }}",
+                        "publishAt": "={{ $json.publishAt }}",
+                        "publishedAtDate": "={{ $json.publishedAtDate }}",
+                        "reviewerImageUrl": "={{ $json.reviewUrl }}",
+                        "run_date": "={{ $json.scrapedAt }}",
+                        "address": "={{ $json.address }}",
+                        "stars": "={{ $json.stars }}"
+                    },
+                    "matchingColumns":
+                    [
+                        "name"
+                    ],
+                    "schema":
+                    [
+                        {
+                            "id": "name",
+                            "displayName": "name",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "review",
+                            "displayName": "review",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        },
+                        {
+                            "id": "stars",
+                            "displayName": "stars",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "publishAt",
+                            "displayName": "publishAt",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        },
+                        {
+                            "id": "publishedAtDate",
+                            "displayName": "publishedAtDate",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        },
+                        {
+                            "id": "reviewerImageUrl",
+                            "displayName": "reviewerImageUrl",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        },
+                        {
+                            "id": "imageUrl",
+                            "displayName": "imageUrl",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": true
+                        },
+                        {
+                            "id": "address",
+                            "displayName": "address",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        },
+                        {
+                            "id": "run_date",
+                            "displayName": "run_date",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true
+                        }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                },
+                "options":
+                {}
+            },
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position":
+            [
+                304,
+                -16
+            ],
+            "id": "5583eb55-d87b-42bc-a075-c5ea12c7a22d",
+            "name": "Append or update row in sheet",
+            "credentials":
+            {
+                "googleSheetsOAuth2Api":
+                {
+                    "id": "KtALejVzXWwEOSdE",
+                    "name": "Google Sheets account"
+                }
+            }
+        },
+        {
+            "parameters":
+            {
+                "rule":
+                {
+                    "interval":
+                    [
+                        {
+                            "daysInterval": 3
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position":
+            [
+                -304,
+                -16
+            ],
+            "id": "e06a59b9-ec8b-4271-a1b6-91c6dc1f0d7d",
+            "name": "Schedule Trigger"
+        },
+        {
+            "parameters":
+            {
+                "formTitle": "🍕 Milano Vice Reviews Excel Report Generation",
+                "formDescription": "This form generates a excel report with Reviews on Google Map for📍 Milano Vice, Eberswalder, Berlin",
+                "formFields":
+                {
+                    "values":
+                    [
+                        {
+                            "fieldLabel": "Email",
+                            "fieldType": "email",
+                            "requiredField": true
+                        }
+                    ]
+                },
+                "options":
+                {
+                    "respondWithOptions":
+                    {
+                        "values":
+                        {
+                            "formSubmittedText": "The report is sent on your email"
+                        }
+                    }
+                }
+            },
+            "type": "n8n-nodes-base.formTrigger",
+            "typeVersion": 2.2,
+            "position":
+            [
+                -176,
+                224
+            ],
+            "id": "c6d62efc-9eac-4046-859d-e5600d81ce7d",
+            "name": "On form submission",
+            "webhookId": "5167ed0a-c2a0-4192-ac80-7433bc9fe79f"
+        },
+        {
+            "parameters":
+            {
+                "sendTo": "={{ $json.Email }}",
+                "subject": "🍕 MILANO VICE - Yearly Review Report",
+                "message": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Milano Vice Pizza Review Report</title>\n  <style>\n    body {\n      font-family: 'Arial', sans-serif;\n      background-color: #1a1a1a;\n      margin: 0;\n      padding: 0;\n      color: #fff;\n    }\n    .email-container {\n      max-width: 600px;\n      margin: 40px auto;\n      background-color: #2b2b2b;\n      border-radius: 12px;\n      box-shadow: 0 6px 16px rgba(0,0,0,0.2);\n      padding: 30px;\n      text-align: center;\n    }\n    h1 {\n      color: #ff2d95;\n      font-size: 28px;\n      margin-bottom: 10px;\n    }\n    h2 {\n      color: #00f0ff;\n      font-size: 22px;\n      margin-top: 0;\n    }\n    p {\n      font-size: 16px;\n      line-height: 1.6;\n      color: #f0f0f0;\n    }\n    .logo {\n      width: 120px;\n      margin: 0 auto 20px auto;\n      display: block;\n    }\n    .button {\n      display: inline-block;\n      margin-top: 20px;\n      padding: 14px 28px;\n      background-color: #ff2d95;\n      color: white !important;\n      text-decoration: none;\n      border-radius: 8px;\n      font-weight: bold;\n      font-size: 16px;\n    }\n    .footer {\n      margin-top: 30px;\n      font-size: 12px;\n      color: #aaa;\n    }\n    .emoji {\n      font-size: 24px;\n      margin: 0 4px;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"email-container\">\n    <h1>🍕 Milano Vice Pizza – Eberswalder Straße, Berlin</h1>\n    <h2>Yearly Review Report</h2>\n    <p>We’ve got the <strong>reviews for this year</strong> all ready for you. Dive in and check out what our awesome customers have been saying! 💬</p>\n    <p>Click below to access the full report and get all the cheesy details 🧀👇</p>\n\n    <a href=\"https://docs.google.com/spreadsheets/d/1cyA_XCiUwUmyis7SfySKn4vkNihJ1duF7a9Mqd8miyc/edit?usp=sharing\" class=\"button\" target=\"_blank\">View Report 🍕</a>\n\n    <div class=\"footer\">\n      Milano Vice Pizza • Eberswalder Straße, Berlin<br>\n      Made with ❤️ for pizza fans\n    </div>\n  </div>\n</body>\n</html>\n",
+                "options":
+                {}
+            },
+            "id": "1ddbccb8-1db3-4618-b2a5-4c14b3d4e9dd",
+            "name": "Send Email",
+            "type": "n8n-nodes-base.gmail",
+            "typeVersion": 2,
+            "position":
+            [
+                272,
+                224
+            ],
+            "webhookId": "68aa3f95-2d67-40de-a021-b813a0e9e255",
+            "credentials":
+            {
+                "gmailOAuth2":
+                {
+                    "id": "EnmAzilIlhTSzKRW",
+                    "name": "Gmail account"
+                }
+            }
+        }
+    ],
+    "pinData":
+    {},
+    "connections":
+    {
+        "Set Custom Fields":
+        {
+            "main":
+            [
+                [
+                    {
+                        "node": "GetReviewsfromMaps",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "GetReviewsfromMaps":
+        {
+            "main":
+            [
+                [
+                    {
+                        "node": "Append or update row in sheet",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "On form submission":
+        {
+            "main":
+            [
+                [
+                    {
+                        "node": "Send Email",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": true,
+    "settings":
+    {
+        "executionOrder": "v1"
+    },
+    "versionId": "91f42f90-754d-4ce7-8265-b2095ba5b905",
+    "meta":
+    {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "178065352b858e5ce1706556185c1c0af90a0e546b7b11019577a603649da1c0"
+    },
+    "id": "qrFEt1j4MtOSzqIF",
+    "tags":
+    []
+}
